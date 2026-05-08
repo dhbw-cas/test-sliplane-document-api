@@ -7,7 +7,7 @@ Python service that generates a PDF dynamically and serves it via API.
 - `GET /health` returns `{ "status": "ok" }`
 - `GET /document?name=Max` returns a PDF file download
 
-`/document` requires header `X-API-Key` with the configured API key.
+`/document` requires the configured API key. Prefer header `X-API-Key`. For Signavio `files.fetch(...)`, the service also accepts `api_key` as query parameter because custom headers may not be supported there.
 
 ## Local development
 
@@ -40,6 +40,14 @@ curl -X GET "http://localhost:8080/document?name=Max" \
   -H "X-API-Key: replace-with-a-strong-secret" \
   --output document.pdf
 ```
+
+Signavio `files.fetch(...)` style request:
+
+```text
+https://test-sliplane-document-api.sliplane.app/document?name=Signavio&api_key=replace-with-a-strong-secret
+```
+
+Use query-parameter authentication only where a header is not possible, because URLs may appear in logs.
 
 ## Docker
 

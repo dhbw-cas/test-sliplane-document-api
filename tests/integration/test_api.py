@@ -30,3 +30,11 @@ def test_document_returns_pdf_when_api_key_is_valid() -> None:
     assert response.headers["content-type"].startswith("application/pdf")
     assert response.headers["content-disposition"] == 'attachment; filename="document.pdf"'
     assert response.content.startswith(b"%PDF")
+
+
+def test_document_accepts_api_key_query_parameter() -> None:
+    response = client.get("/document?name=Max&api_key=test-key")
+
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("application/pdf")
+    assert response.content.startswith(b"%PDF")
