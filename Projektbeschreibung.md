@@ -9,7 +9,7 @@ Nächste Schritte: Python-Code erstellen, der das PDF generiert; Docker-Containe
 - Python
 
 # Repo
-https://github.com/convertedfox/Test-Sliplane-Document-sending-to-signavio.git
+https://github.com/dhbw-cas/test-sliplane-document-api.git
 
 # Dokumentation für Sliplane
 https://docs.sliplane.io/services/deploying-a-service#deploy-from-github
